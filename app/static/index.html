@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Sage Tutor is a patient AI study companion. Ask questions and learn one clear step at a time.">
+  <meta name="theme-color" content="#164036">
+  <title>Sage Tutor — AI study companion</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23164336'/%3E%3Cpath d='M32 12l4.6 12.4L49 29l-12.4 4.6L32 46l-4.6-12.4L15 29l12.4-4.6L32 12z' fill='%23ffcfab'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <!-- SVG icon sprite -->
+  <svg xmlns="http://www.w3.org/2000/svg" class="svg-sprite" aria-hidden="true" focusable="false">
+    <symbol id="icon-spark" viewBox="0 0 24 24" fill="currentColor" stroke="none">
+      <path d="M11 2.6c.2-.8 1.4-.8 1.6 0l1.5 5.2c.1.3.3.5.6.6l5.2 1.5c.8.2.8 1.4 0 1.6l-5.2 1.5c-.3.1-.5.3-.6.6l-1.5 5.2c-.2.8-1.4.8-1.6 0l-1.5-5.2a1 1 0 0 0-.6-.6l-5.2-1.5c-.8-.2-.8-1.4 0-1.6l5.2-1.5c.3-.1.5-.3.6-.6l1.5-5.2Z"/>
+      <path d="M18.6 16.2c.1-.5.8-.5.9 0l.5 1.5c0 .2.2.3.4.4l1.5.5c.5.1.5.8 0 .9l-1.5.5c-.2 0-.3.2-.4.4l-.5 1.5c-.1.5-.8.5-.9 0l-.5-1.5a.6.6 0 0 0-.4-.4l-1.5-.5c-.5-.1-.5-.8 0-.9l1.5-.5c.2 0 .3-.2.4-.4l.5-1.5Z" opacity=".65"/>
+    </symbol>
+    <symbol id="icon-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="m5 12.5 4.2 4L19 7"/>
+    </symbol>
+    <symbol id="icon-arrow-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M5 12h14M13 6l6 6-6 6"/>
+    </symbol>
+    <symbol id="icon-arrow-up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 19V5M5.5 11.5 12 5l6.5 6.5"/>
+    </symbol>
+    <symbol id="icon-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round">
+      <path d="M12 5v14M5 12h14"/>
+    </symbol>
+    <symbol id="icon-logout" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M10 5H6.5A2.5 2.5 0 0 0 4 7.5v9A2.5 2.5 0 0 0 6.5 19H10M15 8l4 4-4 4M19 12H9"/>
+    </symbol>
+    <symbol id="icon-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="5" y="10.5" width="14" height="10" rx="2.5"/>
+      <path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/>
+    </symbol>
+    <symbol id="icon-atom" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+      <circle cx="12" cy="12" r="1.7" fill="currentColor" stroke="none"/>
+      <ellipse cx="12" cy="12" rx="9" ry="3.8"/>
+      <ellipse cx="12" cy="12" rx="9" ry="3.8" transform="rotate(60 12 12)"/>
+      <ellipse cx="12" cy="12" rx="9" ry="3.8" transform="rotate(120 12 12)"/>
+    </symbol>
+    <symbol id="icon-sigma" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M18 5H6l6 7-6 7h12"/>
+    </symbol>
+    <symbol id="icon-pen" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 20h9"/>
+      <path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4 12.5-12.5Z"/>
+    </symbol>
+    <symbol id="icon-bulb" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M9.5 18h5M10.5 21h3"/>
+      <path d="M12 3a6 6 0 0 0-3.7 10.7c.7.6 1.2 1.4 1.2 2.3h5c0-.9.5-1.7 1.2-2.3A6 6 0 0 0 12 3Z"/>
+    </symbol>
+  </svg>
+
+  <!-- Loading screen shown while a saved session is checked -->
+  <div id="boot-screen" class="boot-screen" role="status" aria-live="polite">
+    <div class="boot-inner">
+      <div class="boot-logo"><svg class="icon"><use href="#icon-spark"></use></svg></div>
+      <p>Sage Tutor</p>
+      <span class="boot-bar"><span></span></span>
+      <span class="boot-note">Opening your study space...</span>
+    </div>
+  </div>
+
+  <!-- Auth screen -->
+  <main id="auth-view" class="auth-shell" hidden>
+    <section class="auth-hero" aria-label="About Sage Tutor">
+      <div class="brand brand-light">
+        <span class="brand-mark"><svg class="icon"><use href="#icon-spark"></use></svg></span>
+        <span>Sage Tutor</span>
+      </div>
+
+      <div class="hero-copy">
+        <span class="hero-kicker">Your AI study companion</span>
+        <h1>Big questions.<br><em>Clear answers.</em></h1>
+        <p>Ask about homework, tricky concepts, or exam prep. Sage breaks each idea into small steps you can actually follow.</p>
+        <ul class="hero-points">
+          <li><svg class="icon"><use href="#icon-check"></use></svg>Step-by-step explanations</li>
+          <li><svg class="icon"><use href="#icon-check"></use></svg>Follow-up questions welcome</li>
+          <li><svg class="icon"><use href="#icon-check"></use></svg>Private chat history</li>
+        </ul>
+      </div>
+
+      <div class="hero-demo" aria-hidden="true">
+        <div class="demo-top">
+          <span class="demo-dot"></span><span class="demo-dot"></span><span class="demo-dot"></span>
+          <span class="demo-title">Today's study session</span>
+        </div>
+        <div class="demo-bubble demo-user">Why does ice float on water?</div>
+        <div class="demo-bubble demo-tutor">
+          <div class="demo-label"><svg class="icon"><use href="#icon-spark"></use></svg>Sage</div>
+          <p>Great question! Let's look at <strong>density</strong>.</p>
+          <div class="demo-step"><span>1</span><p>Most solids are denser than their liquids. Water is unusual.</p></div>
+          <div class="demo-step"><span>2</span><p>When water freezes, its molecules form an open lattice with tiny gaps.</p></div>
+          <div class="demo-step"><span>3</span><p>The gaps make ice less dense than liquid water, so ice floats.</p></div>
+        </div>
+      </div>
+
+      <p class="hero-foot">Powered by Google Gemini</p>
+    </section>
+
+    <section class="auth-panel" aria-label="Account access">
+      <div class="auth-card">
+        <div class="brand mobile-brand">
+          <span class="brand-mark"><svg class="icon"><use href="#icon-spark"></use></svg></span>
+          <span>Sage Tutor</span>
+        </div>
+
+        <p class="eyebrow" id="auth-eyebrow">Welcome back</p>
+        <h2 id="auth-title">Log in to keep learning</h2>
+        <p class="auth-subtitle" id="auth-subtitle">Pick up where you left off. Your tutor is ready.</p>
+
+        <div class="auth-tabs" role="tablist" aria-label="Account mode">
+          <button type="button" class="auth-tab is-active" id="tab-login" role="tab" aria-selected="true" data-mode="login">Log in</button>
+          <button type="button" class="auth-tab" id="tab-register" role="tab" aria-selected="false" data-mode="register">Create account</button>
+        </div>
+
+        <form id="auth-form" class="auth-form" novalidate>
+          <div class="form-field">
+            <label for="username">Username</label>
+            <input id="username" name="username" type="text" autocomplete="username" placeholder="e.g. maya_learns" maxlength="30" spellcheck="false" autocapitalize="none" required>
+            <p id="username-hint" class="field-hint">3-30 characters: letters, numbers, dots, dashes, or underscores.</p>
+          </div>
+
+          <div class="form-field">
+            <div class="label-row">
+              <label for="password">Password</label>
+              <span id="password-hint" class="field-hint" hidden>8+ characters</span>
+            </div>
+            <div class="password-wrap">
+              <input id="password" name="password" type="password" autocomplete="current-password" placeholder="Enter your password" maxlength="72" required>
+              <button type="button" id="password-toggle" class="password-toggle" aria-label="Show password">Show</button>
+            </div>
+          </div>
+
+          <div class="form-field" id="confirm-field" hidden>
+            <label for="confirm-password">Confirm password</label>
+            <input id="confirm-password" name="confirm-password" type="password" autocomplete="new-password" placeholder="Type your password again" maxlength="72">
+          </div>
+
+          <p id="auth-error" class="form-message" role="alert" hidden></p>
+
+          <button type="submit" id="auth-submit" class="btn btn-primary btn-block">
+            <span id="auth-submit-label">Log in</span>
+            <svg class="icon"><use href="#icon-arrow-right"></use></svg>
+          </button>
+        </form>
+
+        <p class="auth-foot">
+          <svg class="icon"><use href="#icon-lock"></use></svg>
+          <span>Your chats are stored privately under your account.</span>
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <!-- Tutor app -->
+  <div id="app-view" class="app-shell" hidden>
+    <aside class="sidebar">
+      <div class="brand brand-light sidebar-brand">
+        <span class="brand-mark"><svg class="icon"><use href="#icon-spark"></use></svg></span>
+        <span>Sage Tutor</span>
+      </div>
+
+      <button id="new-chat-btn" class="new-chat-btn" type="button" aria-label="New chat" title="New chat">
+        <svg class="icon"><use href="#icon-plus"></use></svg>
+        <span>New chat</span>
+      </button>
+
+      <div class="sidebar-note">
+        <p class="sidebar-note-title">Get better answers</p>
+        <p>Tell Sage what you already know and where you get stuck. Then ask follow-up questions until it clicks.</p>
+      </div>
+
+      <div class="user-box">
+        <div class="avatar avatar-user" id="user-avatar" aria-hidden="true">S</div>
+        <div class="user-meta">
+          <span class="user-label">Signed in as</span>
+          <span class="user-name" id="user-name">student</span>
+        </div>
+        <button id="logout-btn" class="icon-btn logout-btn" type="button" aria-label="Log out" title="Log out">
+          <svg class="icon"><use href="#icon-logout"></use></svg>
+        </button>
+      </div>
+    </aside>
+
+    <section class="chat-panel" aria-label="Tutor chat">
+      <header class="chat-header">
+        <div class="chat-heading">
+          <div class="tutor-mark"><svg class="icon"><use href="#icon-spark"></use></svg></div>
+          <div>
+            <h1 class="chat-title">Sage Tutor</h1>
+            <p class="chat-subtitle">Ask anything. Learn one step at a time.</p>
+          </div>
+        </div>
+        <div id="status-pill" class="status-pill" role="status" title="Checking tutor status">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span id="status-text">Checking...</span>
+        </div>
+      </header>
+
+      <div id="chat-scroll" class="chat-scroll">
+        <div id="empty-state" class="empty-state">
+          <div class="empty-icon"><svg class="icon"><use href="#icon-spark"></use></svg></div>
+          <p class="eyebrow">Your study space</p>
+          <h2>What are you studying today?</h2>
+          <p class="empty-copy">Pick a question below or type your own. Sage explains the idea, shows the steps, and stays with you until it clicks.</p>
+
+          <div class="suggestions" aria-label="Example questions">
+            <button type="button" class="suggestion-card" data-prompt="Explain photosynthesis in simple terms, like I am new to biology.">
+              <span class="suggestion-icon icon-bio"><svg class="icon"><use href="#icon-atom"></use></svg></span>
+              <span class="suggestion-body">
+                <span class="suggestion-subject">Biology</span>
+                <span class="suggestion-text">Explain photosynthesis in simple terms.</span>
+              </span>
+              <svg class="icon suggestion-arrow"><use href="#icon-arrow-right"></use></svg>
+            </button>
+            <button type="button" class="suggestion-card" data-prompt="Help me solve 2x + 5 = 17 step by step. I want to understand how to do it myself.">
+              <span class="suggestion-icon icon-math"><svg class="icon"><use href="#icon-sigma"></use></svg></span>
+              <span class="suggestion-body">
+                <span class="suggestion-subject">Math</span>
+                <span class="suggestion-text">Help me solve 2x + 5 = 17 step by step.</span>
+              </span>
+              <svg class="icon suggestion-arrow"><use href="#icon-arrow-right"></use></svg>
+            </button>
+            <button type="button" class="suggestion-card" data-prompt="How do I write a strong thesis statement for an essay? Give me a simple formula and one example.">
+              <span class="suggestion-icon icon-writing"><svg class="icon"><use href="#icon-pen"></use></svg></span>
+              <span class="suggestion-body">
+                <span class="suggestion-subject">Writing</span>
+                <span class="suggestion-text">How do I write a strong thesis statement?</span>
+              </span>
+              <svg class="icon suggestion-arrow"><use href="#icon-arrow-right"></use></svg>
+            </button>
+            <button type="button" class="suggestion-card" data-prompt="What is the difference between speed and velocity? Give me everyday examples.">
+              <span class="suggestion-icon icon-study"><svg class="icon"><use href="#icon-bulb"></use></svg></span>
+              <span class="suggestion-body">
+                <span class="suggestion-subject">Physics</span>
+                <span class="suggestion-text">What is the difference between speed and velocity?</span>
+              </span>
+              <svg class="icon suggestion-arrow"><use href="#icon-arrow-right"></use></svg>
+            </button>
+          </div>
+        </div>
+
+        <div id="messages" class="messages" aria-live="polite" aria-relevant="additions text"></div>
+      </div>
+
+      <div class="composer-area">
+        <div class="composer-inner">
+          <div id="chat-error" class="chat-message" role="alert" hidden></div>
+          <form id="chat-form" class="composer" novalidate>
+            <label for="message-input" class="sr-only">Ask your tutor a question</label>
+            <textarea id="message-input" name="message" rows="1" maxlength="4000" placeholder="Ask your question..." enterkeyhint="send"></textarea>
+            <button type="submit" id="send-btn" class="send-btn" aria-label="Send question" disabled>
+              <svg class="icon"><use href="#icon-arrow-up"></use></svg>
+            </button>
+          </form>
+          <p class="composer-hint">
+            <kbd>Enter</kbd> to send <span class="dot-sep">·</span> <kbd>Shift</kbd> + <kbd>Enter</kbd> for a new line
+            <span class="dot-sep">·</span> Sage uses Gemini and can make mistakes. Check important facts.
+          </p>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script src="/static/app.js" defer></script>
+</body>
+</html>
